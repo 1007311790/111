@@ -29,7 +29,13 @@ public class ContainerDuplicator extends Container {
 
     private void refreshOutput() {
         ItemStack source = tile.getStackInSlot(0);
-        output.setInventorySlotContents(0, source.isEmpty() ? ItemStack.EMPTY : source.copy());
+        if (source.isEmpty()) {
+            output.setInventorySlotContents(0, ItemStack.EMPTY);
+        } else {
+            ItemStack generated = source.copy();
+            generated.setCount(generated.getMaxStackSize());
+            output.setInventorySlotContents(0, generated);
+        }
     }
 
     @Override public void detectAndSendChanges() {
@@ -42,20 +48,17 @@ public class ContainerDuplicator extends Container {
     @Override
     public ItemStack transferStackInSlot(EntityPlayer playerIn, int index) {
         if (index == OUTPUT_SLOT) {
-    ItemStack displayed = tile.getStackInSlot(0);
-    if (displayed.isEmpty()) return ItemStack.EMPTY;
+            ItemStack source = tile.getStackInSlot(0);
+            if (source.isEmpty()) return ItemStack.EMPTY;
 
-    ItemStack result = displayed.copy();
-    result.setCount(result.getMaxStackSize());
+            // A shift-click performs one transfer operation, capped at one full stack.
+            ItemStack original = source.copy();
+            ItemStack moving = source.copy();
+            moving.setCount(source.getMaxStackSize());
 
-    ItemStack moving = result.copy();
-
-    if (!mergeItemStack(moving, 2, 38, true)) {
-        return ItemStack.EMPTY;
-    }
-
-    return result;
-}
+            if (!mergeItemStack(moving, 2, 38, true)) return ItemStack.EMPTY;
+            return original;
+        }
         if (index == 0) {
             ItemStack inSlot = inventorySlots.get(index).getStack();
             if (inSlot.isEmpty()) return ItemStack.EMPTY;
