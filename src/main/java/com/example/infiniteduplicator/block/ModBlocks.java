@@ -19,7 +19,7 @@ public final class ModBlocks {
         public BlockDuplicator() {
             super(Material.ROCK);
             setRegistryName(InfiniteItemDuplicator.MODID, "duplicator");
-            setUnlocalizedName(InfiniteItemDuplicator.MODID + ".duplicator");
+            setTranslationKey(InfiniteItemDuplicator.MODID + ".duplicator");
             setHardness(2.0F);
             setResistance(6.0F);
             setCreativeTab(InfiniteItemDuplicator.TAB);
