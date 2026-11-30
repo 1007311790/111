@@ -42,13 +42,20 @@ public class ContainerDuplicator extends Container {
     @Override
     public ItemStack transferStackInSlot(EntityPlayer playerIn, int index) {
         if (index == OUTPUT_SLOT) {
-            ItemStack displayed = tile.getStackInSlot(0);
-            if (displayed.isEmpty()) return ItemStack.EMPTY;
-            ItemStack result = displayed.copy();
-            result.setCount(Math.min(result.getMaxStackSize(), result.getCount()));
-            if (!mergeItemStack(result, 2, 38, true)) return ItemStack.EMPTY;
-            return displayed.copy();
-        }
+    ItemStack displayed = tile.getStackInSlot(0);
+    if (displayed.isEmpty()) return ItemStack.EMPTY;
+
+    ItemStack result = displayed.copy();
+    result.setCount(result.getMaxStackSize());
+
+    ItemStack moving = result.copy();
+
+    if (!mergeItemStack(moving, 2, 38, true)) {
+        return ItemStack.EMPTY;
+    }
+
+    return result;
+}
         if (index == 0) {
             ItemStack inSlot = inventorySlots.get(index).getStack();
             if (inSlot.isEmpty()) return ItemStack.EMPTY;
