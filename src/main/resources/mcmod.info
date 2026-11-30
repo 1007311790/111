@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "infiniteduplicator",
+    "name": "Infinite Item Duplicator",
+    "description": "A block that infinitely provides copies of its stored item.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "",
+    "updateUrl": "",
+    "authorList": ["ChatGPT"],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
