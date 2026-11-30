@@ -20,10 +20,14 @@ public class GuiDuplicator extends GuiContainer {
         drawRect(left, top, left + xSize, top + ySize, 0xFF383838);
         drawRect(left + 4, top + 4, left + xSize - 4, top + ySize - 4, 0xFF777777);
         drawRect(left + 5, top + 5, left + xSize - 5, top + ySize - 5, 0xFF3B3B3B);
-        drawSlot(left + 35, top + 26);
-        drawSlot(left + 107, top + 26);
-        for (int row = 0; row < 3; row++) for (int col = 0; col < 9; col++) drawSlot(left + 7 + col * 18, top + 75 + row * 18);
-        for (int col = 0; col < 9; col++) drawSlot(left + 7 + col * 18, top + 133);
+        // Slot backgrounds must align with ContainerDuplicator slot coordinates.
+        drawSlot(left + 43, top + 34);
+        drawSlot(left + 115, top + 34);
+        for (int row = 0; row < 3; row++)
+            for (int col = 0; col < 9; col++)
+                drawSlot(left + 7 + col * 18, top + 83 + row * 18);
+        for (int col = 0; col < 9; col++)
+            drawSlot(left + 7 + col * 18, top + 141);
         GlStateManager.color(1, 1, 1, 1);
     }
 
@@ -37,7 +41,7 @@ public class GuiDuplicator extends GuiContainer {
         fontRenderer.drawString("Infinite Duplicator", 8, 8, 0xFFFFFF);
         fontRenderer.drawString("Input", 42, 16, 0xFFFFFF);
         fontRenderer.drawString("Take", 116, 16, 0xFFFFFF);
-        fontRenderer.drawString("Inventory", 8, 64, 0xFFFFFF);
+        fontRenderer.drawString("Inventory", 8, 72, 0xFFFFFF);
         fontRenderer.drawString("Output is infinite", 58, 52, 0xAAFFAA);
     }
 }
