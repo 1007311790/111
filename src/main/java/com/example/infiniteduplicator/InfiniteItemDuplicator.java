@@ -59,6 +59,9 @@ public class InfiniteItemDuplicator {
     }
 
     public static final CreativeTabs TAB = new CreativeTabs(MODID) {
-        @Override public ItemStack getTabIconItem() { return new ItemStack(ModBlocks.DUPLICATOR); }
-    };
+    @Override
+    public ItemStack createIcon() {
+        return new ItemStack(ModBlocks.DUPLICATOR);
+    }
+};
 }
